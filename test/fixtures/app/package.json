@@ -1,0 +1,5 @@
+{
+  "name": "ssojet-sveltekit-test-app",
+  "private": true,
+  "type": "module"
+}
