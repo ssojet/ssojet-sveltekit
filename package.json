@@ -1,6 +1,6 @@
 {
   "name": "@ssojet/sveltekit",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "SSOJet login for SvelteKit: a handle hook serving /auth/*, locals.user, requireUser for load functions and actions, and sign-in/sign-out components. Built on @ssojet/server-js.",
   "keywords": [
     "sveltekit",
