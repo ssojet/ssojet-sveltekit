@@ -82,11 +82,14 @@ describe('login', () => {
     )
   })
 
-  it('forwards only allow-listed parameters (login_hint here) to SSOJet', async () => {
-    const res = await browser.request(app('/auth/login?login_hint=ada%40example.com&prompt=none'))
+  it('forwards only allow-listed parameters to SSOJet', async () => {
+    const res = await browser.request(
+      app('/auth/login?login_hint=ada%40example.com&prompt=login&unknown=1'),
+    )
     const q = new URL(res.headers.get('location') as string).searchParams
     expect(q.get('login_hint')).toBe('ada@example.com')
-    expect(q.has('prompt')).toBe(false)
+    expect(q.get('prompt')).toBe('login')
+    expect(q.has('unknown')).toBe(false)
   })
 
   it('leaves other /auth/* paths to the app (a catch-all route here)', async () => {
